@@ -96,6 +96,9 @@ jobs:
         echo "Ищем adlist.dat в root:"
         ls -la adlist.dat || echo "adlist.dat не найден в root"
 
+    - name: Сжимаем adlist.dat
+      run: gzip -9kf adlist.dat
+
     - name: Устанавливаем Sing-Box
       run: |
         echo "Установка Sing-Box..."
@@ -160,6 +163,7 @@ jobs:
         name: "Ежедневный выпуск ${{ env.RELEASE_DATE }}"
         files: |
           adlist.dat
+          adlist.dat.gz
           adlist.srs
           adlist.mrs
         draft: false
